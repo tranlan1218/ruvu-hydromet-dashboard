@@ -394,7 +394,7 @@ function combined(el, a, b, label) {
   const axes = [];
   if (q.length) axes.push({t: 'q', g: q, left: true, y: scale(q, [bottom, low], true, 6), n: 6, at: low, grid: true});
   if (level.length) axes.push({t: 'level', g: level, left: !q.length, y: scale(level, [bottom, low], false, 6), n: 6, at: low, grid: !q.length});
-  if (rain.length) axes.push({t: 'rain', g: rain, left: false, y: scale(rain, [top, cut], true, 6), n: 6, at: top, grid: !lines});
+  if (rain.length) axes.push({t: 'rain', g: rain, left: false, y: scale(rain, [top, cut], true, 6), n: 6, at: top, grid: true});
   for (const x of axes) { x.el = svg.append('g').call((x.left ? d3.axisLeft : d3.axisRight)(x.y).ticks(x.n).tickFormat(yfmt).tickSize(0)); axisStyle(x.el); x.el.selectAll('text').style('fill', TYPE[x.t].color); }
   const side = (left) => 12 + (d3.max(axes.filter((x) => x.left === left), (x) => widest(x.el)) || 6), L = side(true), R = side(false), days = (utc(b) - utc(a)) / DAY;
   for (const x of axes) { x.el.attr('transform', `translate(${x.left ? L : W - R},0)`); const g = x.el.selectAll('line'); if (x.grid) g.attr('x2', x.left ? W - L - R : -(W - L - R)); else g.remove(); }
